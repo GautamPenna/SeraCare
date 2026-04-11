@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SeraCare</title>
+  <meta name="description" content="SeraCare Privacy Policy — how we handle your data, what we collect, and your rights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #1C1C1E;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; height: 60px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .nav-brand {
+      display: flex; align-items: center; gap: 9px;
+      font-weight: 700; font-size: 16px; letter-spacing: -0.01em;
+      color: #1C1C1E;
+    }
+    .nav-brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-download {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 18px; border-radius: 6px;
+      background: #007AFF; color: #fff;
+      font-size: 14px; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-download:hover { background: #0066D6; transform: translateY(-1px); }
+
+    /* Hamburger button */
+    .hamburger {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      gap: 5px; width: 38px; height: 38px;
+      background: none; border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 6px; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .hamburger:hover { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.2); }
+    .hamburger span {
+      display: block; width: 16px; height: 1.5px;
+      background: #1C1C1E; border-radius: 2px;
+      transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Slide-out menu */
+    .menu-overlay {
+      position: fixed; inset: 0; z-index: 190;
+      background: rgba(0,0,0,0.3);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .menu-overlay.open { opacity: 1; pointer-events: all; }
+
+    .slide-menu {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 280px; z-index: 195;
+      background: #fff;
+      border-left: 1px solid rgba(0,0,0,0.07);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+      padding-top: 60px;
+      overflow-y: auto;
+    }
+    .slide-menu.open { transform: translateX(0); }
+
+    .slide-menu-section {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .slide-menu-section:last-child { border-bottom: none; }
+
+    .slide-menu-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #8E8E93;
+      padding: 10px 24px 6px;
+    }
+
+    .slide-menu a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 24px;
+      font-size: 15px; font-weight: 500; color: #1C1C1E;
+      transition: background 0.15s, color 0.15s;
+      border-radius: 0;
+    }
+    .slide-menu a:hover { background: #F5F7FF; color: #007AFF; }
+    .slide-menu a.active { color: #007AFF; font-weight: 600; }
+
+    .slide-menu-icon {
+      width: 32px; height: 32px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .icon-bg-blue { background: rgba(0,122,255,0.1); }
+    .icon-bg-green { background: rgba(52,199,89,0.1); }
+    .icon-bg-gray { background: rgba(142,142,147,0.1); }
+    .icon-bg-orange { background: rgba(255,149,0,0.1); }
+
+    .slide-menu-download {
+      margin: 16px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px; border-radius: 8px;
+      background: #007AFF; color: #fff;
+      font-size: 14px; font-weight: 700;
+      transition: background 0.2s;
+    }
+    .slide-menu-download:hover { background: #0066D6; color: #fff; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.07);
+      padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer p { font-size: 13px; color: #8E8E93; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 13px; color: #8E8E93; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #1C1C1E; }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 18px; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+
+    .legal-hero {
+      padding: 100px 24px 48px;
+      background: linear-gradient(180deg, #F5F7FF 0%, #ffffff 100%);
+      text-align: center;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .legal-eyebrow {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #007AFF; margin-bottom: 12px;
+    }
+    .legal-hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.1; color: #1C1C1E; margin-bottom: 12px;
+    }
+    .legal-hero p {
+      font-size: 15px; color: #8E8E93;
+    }
+
+    .legal-body {
+      max-width: 720px; margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .legal-toc {
+      background: #F5F7FF;
+      border: 1px solid rgba(0,122,255,0.1);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .legal-toc-title {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #8E8E93; margin-bottom: 12px;
+    }
+    .legal-toc ol {
+      list-style: none; counter-reset: toc;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .legal-toc ol li { counter-increment: toc; }
+    .legal-toc ol li a {
+      font-size: 14px; font-weight: 500; color: #007AFF;
+      display: flex; gap: 8px; align-items: baseline;
+      transition: color 0.15s;
+    }
+    .legal-toc ol li a:hover { color: #0055CC; }
+    .legal-toc ol li a::before {
+      content: counter(toc) ".";
+      font-size: 12px; color: #8E8E93; width: 16px; flex-shrink: 0;
+    }
+
+    .legal-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 80px;
+    }
+    .legal-section h2 {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; color: #1C1C1E;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #007AFF;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-num {
+      font-size: 12px; font-weight: 700;
+      color: #fff; background: #007AFF;
+      border-radius: 4px;
+      padding: 2px 8px;
+      letter-spacing: 0.02em;
+    }
+    .legal-section p {
+      font-size: 15px; color: #3C3C43;
+      line-height: 1.75; margin-bottom: 14px;
+    }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-section ul {
+      list-style: none;
+      margin: 12px 0 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .legal-section ul li {
+      font-size: 15px; color: #3C3C43;
+      line-height: 1.65;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .legal-section ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #007AFF; flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .legal-highlight {
+      background: #F5F7FF;
+      border-left: 3px solid #007AFF;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .legal-highlight p {
+      font-size: 14px; color: #48484A;
+      line-height: 1.65; margin: 0;
+    }
+
+    .legal-contact {
+      background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 52px;
+    }
+    .legal-contact h3 {
+      font-size: 20px; font-weight: 700;
+      color: #fff; margin-bottom: 8px;
+    }
+    .legal-contact p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
+    .legal-contact a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; color: #007AFF;
+      font-size: 14px; font-weight: 700;
+      padding: 10px 20px; border-radius: 7px;
+      transition: opacity 0.2s;
+    }
+    .legal-contact a:hover { opacity: 0.9; }
+
+    @media (max-width: 480px) {
+      .legal-hero { padding: 90px 20px 36px; }
+      .legal-body { padding: 40px 20px 60px; }
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <nav>
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-brand">
+        <img src="SeraCareIcon_v3.png" alt="SeraCare" />
+        SeraCare
+      </a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-download" href="https://apps.apple.com/us/app/seracare/id6759262204" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.22 1.3-2.2 3.88.03 3.07 2.69 4.1 2.72 4.11l-.07.13zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download
+      </a>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+
+  <!-- Slide menu -->
+  <div class="slide-menu" id="slide-menu" role="dialog" aria-label="Navigation menu">
+    <div class="slide-menu-section">
+      <div class="slide-menu-label">App</div>
+      <a href="index.html">
+        <span class="slide-menu-icon icon-bg-blue">🏥</span>
+        SeraCare Home
+      </a>
+    </div>
+    <div class="slide-menu-section">
+      <div class="slide-menu-label">Legal</div>
+      <a href="privacy-policy.html" class="active">
+        <span class="slide-menu-icon icon-bg-green">🔒</span>
+        Privacy Policy
+      </a>
+      <a href="terms-of-use.html">
+        <span class="slide-menu-icon icon-bg-orange">📋</span>
+        Terms of Use
+      </a>
+    </div>
+    <div class="slide-menu-section">
+      <a class="slide-menu-download" href="https://apps.apple.com/us/app/seracare/id6759262204" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.22 1.3-2.2 3.88.03 3.07 2.69 4.1 2.72 4.11l-.07.13zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on App Store
+      </a>
+    </div>
+  </div>
+
+
+  <div class="legal-hero">
+    <p class="legal-eyebrow">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p>Last updated: January 1, 2026 &nbsp;·&nbsp; Effective immediately</p>
+  </div>
+
+  <div class="legal-body">
+
+    <div class="legal-toc">
+      <div class="legal-toc-title">Table of Contents</div>
+      <ol>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#data-collected">Information We Collect</a></li>
+        <li><a href="#data-storage">How Your Data Is Stored</a></li>
+        <li><a href="#data-sharing">Data Sharing &amp; Disclosure</a></li>
+        <li><a href="#hipaa">HIPAA Compliance</a></li>
+        <li><a href="#security">Security Measures</a></li>
+        <li><a href="#your-rights">Your Rights</a></li>
+        <li><a href="#children">Children's Privacy</a></li>
+        <li><a href="#changes">Changes to This Policy</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ol>
+    </div>
+
+    <div class="legal-section" id="overview">
+      <h2><span class="section-num">1</span> Overview</h2>
+      <p>SeraCare ("we," "our," or "us") is a HIPAA-compliant patient care management application designed exclusively for licensed healthcare professionals. This Privacy Policy explains how we collect, use, and protect information when you use the SeraCare iOS app.</p>
+      <div class="legal-highlight">
+        <p><strong>The short version:</strong> SeraCare stores all patient data locally on your device. We do not operate a backend server, we do not collect patient health information, and we do not sell any data to third parties — ever.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="data-collected">
+      <h2><span class="section-num">2</span> Information We Collect</h2>
+      <p>SeraCare is designed to minimize data collection. Here is exactly what the app collects and why:</p>
+      <p><strong>Account registration data (stored locally on-device only):</strong></p>
+      <ul>
+        <li>Username and hashed password (PBKDF2 — we never store plaintext passwords)</li>
+        <li>HIPAA acknowledgment timestamp</li>
+        <li>Session tokens for authentication</li>
+      </ul>
+      <p><strong>Patient care data (stored locally on-device only):</strong></p>
+      <ul>
+        <li>Patient room assignments and identifiers you enter</li>
+        <li>Care notes, task records, and schedule entries you create</li>
+        <li>Audit log entries recording data access events</li>
+      </ul>
+      <p><strong>We do not collect:</strong></p>
+      <ul>
+        <li>Names, dates of birth, or Social Security numbers of patients</li>
+        <li>Insurance or billing information</li>
+        <li>Device identifiers, analytics, or crash reports sent to our servers</li>
+        <li>Location data</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="data-storage">
+      <h2><span class="section-num">3</span> How Your Data Is Stored</h2>
+      <p>All data entered into SeraCare is encrypted and stored exclusively on your iOS device using AES-GCM encryption. No data is transmitted to SeraCare servers or any third-party cloud service.</p>
+      <p>When you perform a patient handoff, data is transferred directly between devices over a local peer-to-peer network connection using Apple's MultipeerConnectivity framework. This transfer is encrypted end-to-end and does not route through the internet or any intermediary server.</p>
+      <div class="legal-highlight">
+        <p>If you delete the SeraCare app, all locally stored data is permanently removed from your device. We have no copy of your data and cannot recover it.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="data-sharing">
+      <h2><span class="section-num">4</span> Data Sharing &amp; Disclosure</h2>
+      <p>SeraCare does not share, sell, rent, or trade any user data or patient information with third parties. Because all data is stored locally on your device, there is no data for us to share.</p>
+      <p>The only scenario in which data leaves your device is a voluntary handoff transfer initiated by you to a specific colleague on the same local network. That transfer goes directly to their device — not through our systems.</p>
+      <p>We may disclose information only if required by law, such as in response to a valid court order, but as we hold no user data on our servers, any such request would yield nothing.</p>
+    </div>
+
+    <div class="legal-section" id="hipaa">
+      <h2><span class="section-num">5</span> HIPAA Compliance</h2>
+      <p>SeraCare is built to support the operational requirements of HIPAA-covered healthcare professionals. The following safeguards are implemented:</p>
+      <ul>
+        <li><strong>Access controls:</strong> Rate-limited login with strong password enforcement prevents unauthorized access.</li>
+        <li><strong>Audit controls:</strong> All data access events are logged locally with timestamps for compliance review.</li>
+        <li><strong>Integrity controls:</strong> AES-GCM encryption ensures data has not been altered or destroyed without detection.</li>
+        <li><strong>Automatic logoff:</strong> Sessions automatically terminate after a configurable period of inactivity.</li>
+        <li><strong>Transmission security:</strong> All peer-to-peer data transfers use encrypted connections.</li>
+      </ul>
+      <div class="legal-highlight">
+        <p>SeraCare is a software tool to assist healthcare professionals with workflow organization. It is not a covered entity or business associate under HIPAA. Users who are covered entities are responsible for ensuring their use of SeraCare aligns with their own HIPAA compliance obligations.</p>
+      </div>
+    </div>
+
+    <div class="legal-section" id="security">
+      <h2><span class="section-num">6</span> Security Measures</h2>
+      <p>SeraCare implements the following technical safeguards to protect your data:</p>
+      <ul>
+        <li>AES-GCM 256-bit encryption for all locally stored patient data</li>
+        <li>PBKDF2 password hashing — passwords are never stored in plaintext</li>
+        <li>Rate-limited login to prevent brute-force attacks</li>
+        <li>Automatic session timeout after inactivity</li>
+        <li>Encrypted peer-to-peer transfers via MultipeerConnectivity</li>
+        <li>Full on-device audit logging of all data access events</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="your-rights">
+      <h2><span class="section-num">7</span> Your Rights</h2>
+      <p>Because all data is stored locally on your device, you have complete control over it at all times:</p>
+      <ul>
+        <li><strong>Access:</strong> All data you have entered is visible within the app at any time.</li>
+        <li><strong>Deletion:</strong> You can delete individual records within the app, or delete the app entirely to remove all data.</li>
+        <li><strong>Portability:</strong> Patient data can be transferred to a colleague via the secure handoff feature.</li>
+        <li><strong>Correction:</strong> All records can be edited at any time within the app.</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="children">
+      <h2><span class="section-num">8</span> Children's Privacy</h2>
+      <p>SeraCare is intended solely for use by licensed healthcare professionals who are at least 18 years of age. We do not knowingly collect any information from persons under 18. If you believe a minor has used the app, please contact us immediately.</p>
+    </div>
+
+    <div class="legal-section" id="changes">
+      <h2><span class="section-num">9</span> Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we do, we will update the "Last updated" date at the top of this page. Continued use of SeraCare after any changes constitutes your acceptance of the revised policy. We encourage you to review this policy periodically.</p>
+    </div>
+
+    <div class="legal-section" id="contact">
+      <h2><span class="section-num">10</span> Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or how SeraCare handles data, please contact us:</p>
+      <div class="legal-contact">
+        <h3>Questions about your privacy?</h3>
+        <p>We're committed to transparency. Reach out any time.</p>
+        <a href="mailto:support@seracare.app">✉ support@seracare.app</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <footer>
+    <p>© 2026 SeraCare. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-use.html">Terms of Use</a>
+    </div>
+  </footer>
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const slideMenu = document.getElementById('slide-menu');
+    const overlay   = document.getElementById('menu-overlay');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      slideMenu.classList.add('open');
+      overlay.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      slideMenu.classList.remove('open');
+      overlay.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      slideMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    slideMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  </script>
+
+</body>
+</html>

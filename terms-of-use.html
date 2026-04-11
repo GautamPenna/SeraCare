@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Use — SeraCare</title>
+  <meta name="description" content="SeraCare Terms of Use — the rules and conditions governing your use of the SeraCare app." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <style>
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #ffffff;
+      color: #1C1C1E;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 28px; height: 60px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .nav-brand {
+      display: flex; align-items: center; gap: 9px;
+      font-weight: 700; font-size: 16px; letter-spacing: -0.01em;
+      color: #1C1C1E;
+    }
+    .nav-brand img { width: 28px; height: 28px; border-radius: 7px; }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .nav-download {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 18px; border-radius: 6px;
+      background: #007AFF; color: #fff;
+      font-size: 14px; font-weight: 600;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .nav-download:hover { background: #0066D6; transform: translateY(-1px); }
+
+    /* Hamburger button */
+    .hamburger {
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      gap: 5px; width: 38px; height: 38px;
+      background: none; border: 1px solid rgba(0,0,0,0.1);
+      border-radius: 6px; cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      flex-shrink: 0;
+    }
+    .hamburger:hover { background: rgba(0,0,0,0.04); border-color: rgba(0,0,0,0.2); }
+    .hamburger span {
+      display: block; width: 16px; height: 1.5px;
+      background: #1C1C1E; border-radius: 2px;
+      transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
+      transform-origin: center;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Slide-out menu */
+    .menu-overlay {
+      position: fixed; inset: 0; z-index: 190;
+      background: rgba(0,0,0,0.3);
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .menu-overlay.open { opacity: 1; pointer-events: all; }
+
+    .slide-menu {
+      position: fixed; top: 0; right: 0; bottom: 0;
+      width: 280px; z-index: 195;
+      background: #fff;
+      border-left: 1px solid rgba(0,0,0,0.07);
+      transform: translateX(100%);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column;
+      padding-top: 60px;
+      overflow-y: auto;
+    }
+    .slide-menu.open { transform: translateX(0); }
+
+    .slide-menu-section {
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .slide-menu-section:last-child { border-bottom: none; }
+
+    .slide-menu-label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #8E8E93;
+      padding: 10px 24px 6px;
+    }
+
+    .slide-menu a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 13px 24px;
+      font-size: 15px; font-weight: 500; color: #1C1C1E;
+      transition: background 0.15s, color 0.15s;
+      border-radius: 0;
+    }
+    .slide-menu a:hover { background: #F5F7FF; color: #007AFF; }
+    .slide-menu a.active { color: #007AFF; font-weight: 600; }
+
+    .slide-menu-icon {
+      width: 32px; height: 32px;
+      border-radius: 7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+    .icon-bg-blue { background: rgba(0,122,255,0.1); }
+    .icon-bg-green { background: rgba(52,199,89,0.1); }
+    .icon-bg-gray { background: rgba(142,142,147,0.1); }
+    .icon-bg-orange { background: rgba(255,149,0,0.1); }
+
+    .slide-menu-download {
+      margin: 16px 20px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px; border-radius: 8px;
+      background: #007AFF; color: #fff;
+      font-size: 14px; font-weight: 700;
+      transition: background 0.2s;
+    }
+    .slide-menu-download:hover { background: #0066D6; color: #fff; }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid rgba(0,0,0,0.07);
+      padding: 28px 32px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px;
+    }
+    footer p { font-size: 13px; color: #8E8E93; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a {
+      font-size: 13px; color: #8E8E93; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: #1C1C1E; }
+
+    @media (max-width: 480px) {
+      nav { padding: 0 18px; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+
+
+    .legal-hero {
+      padding: 100px 24px 48px;
+      background: linear-gradient(180deg, #F5F7FF 0%, #ffffff 100%);
+      text-align: center;
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .legal-eyebrow {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #007AFF; margin-bottom: 12px;
+    }
+    .legal-hero h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 700; letter-spacing: -0.03em;
+      line-height: 1.1; color: #1C1C1E; margin-bottom: 12px;
+    }
+    .legal-hero p {
+      font-size: 15px; color: #8E8E93;
+    }
+
+    .legal-body {
+      max-width: 720px; margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .legal-toc {
+      background: #F5F7FF;
+      border: 1px solid rgba(0,122,255,0.1);
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 48px;
+    }
+    .legal-toc-title {
+      font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: #8E8E93; margin-bottom: 12px;
+    }
+    .legal-toc ol {
+      list-style: none; counter-reset: toc;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .legal-toc ol li { counter-increment: toc; }
+    .legal-toc ol li a {
+      font-size: 14px; font-weight: 500; color: #007AFF;
+      display: flex; gap: 8px; align-items: baseline;
+      transition: color 0.15s;
+    }
+    .legal-toc ol li a:hover { color: #0055CC; }
+    .legal-toc ol li a::before {
+      content: counter(toc) ".";
+      font-size: 12px; color: #8E8E93; width: 16px; flex-shrink: 0;
+    }
+
+    .legal-section {
+      margin-bottom: 44px;
+      scroll-margin-top: 80px;
+    }
+    .legal-section h2 {
+      font-size: 20px; font-weight: 700;
+      letter-spacing: -0.01em; color: #1C1C1E;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #007AFF;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .section-num {
+      font-size: 12px; font-weight: 700;
+      color: #fff; background: #007AFF;
+      border-radius: 4px;
+      padding: 2px 8px;
+      letter-spacing: 0.02em;
+    }
+    .legal-section p {
+      font-size: 15px; color: #3C3C43;
+      line-height: 1.75; margin-bottom: 14px;
+    }
+    .legal-section p:last-child { margin-bottom: 0; }
+    .legal-section ul {
+      list-style: none;
+      margin: 12px 0 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .legal-section ul li {
+      font-size: 15px; color: #3C3C43;
+      line-height: 1.65;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .legal-section ul li::before {
+      content: '';
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #007AFF; flex-shrink: 0;
+      margin-top: 8px;
+    }
+
+    .legal-highlight {
+      background: #F5F7FF;
+      border-left: 3px solid #007AFF;
+      border-radius: 0 8px 8px 0;
+      padding: 16px 20px;
+      margin: 16px 0;
+    }
+    .legal-highlight p {
+      font-size: 14px; color: #48484A;
+      line-height: 1.65; margin: 0;
+    }
+
+    .legal-contact {
+      background: linear-gradient(135deg, #007AFF 0%, #5AC8FA 100%);
+      border-radius: 12px;
+      padding: 32px;
+      text-align: center;
+      margin-top: 52px;
+    }
+    .legal-contact h3 {
+      font-size: 20px; font-weight: 700;
+      color: #fff; margin-bottom: 8px;
+    }
+    .legal-contact p { font-size: 15px; color: rgba(255,255,255,0.85); margin-bottom: 16px; }
+    .legal-contact a {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #fff; color: #007AFF;
+      font-size: 14px; font-weight: 700;
+      padding: 10px 20px; border-radius: 7px;
+      transition: opacity 0.2s;
+    }
+    .legal-contact a:hover { opacity: 0.9; }
+
+    @media (max-width: 480px) {
+      .legal-hero { padding: 90px 20px 36px; }
+      .legal-body { padding: 40px 20px 60px; }
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <nav>
+    <div class="nav-left">
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="index.html" class="nav-brand">
+        <img src="SeraCareIcon_v3.png" alt="SeraCare" />
+        SeraCare
+      </a>
+    </div>
+    <div class="nav-right">
+      <a class="nav-download" href="https://apps.apple.com/us/app/seracare/id6759262204" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.22 1.3-2.2 3.88.03 3.07 2.69 4.1 2.72 4.11l-.07.13zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download
+      </a>
+    </div>
+  </nav>
+
+  <!-- Overlay -->
+  <div class="menu-overlay" id="menu-overlay"></div>
+
+  <!-- Slide menu -->
+  <div class="slide-menu" id="slide-menu" role="dialog" aria-label="Navigation menu">
+    <div class="slide-menu-section">
+      <div class="slide-menu-label">App</div>
+      <a href="index.html">
+        <span class="slide-menu-icon icon-bg-blue">🏥</span>
+        SeraCare Home
+      </a>
+    </div>
+    <div class="slide-menu-section">
+      <div class="slide-menu-label">Legal</div>
+      <a href="privacy-policy.html">
+        <span class="slide-menu-icon icon-bg-green">🔒</span>
+        Privacy Policy
+      </a>
+      <a href="terms-of-use.html" class="active">
+        <span class="slide-menu-icon icon-bg-orange">📋</span>
+        Terms of Use
+      </a>
+    </div>
+    <div class="slide-menu-section">
+      <a class="slide-menu-download" href="https://apps.apple.com/us/app/seracare/id6759262204" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.15-2.22 1.3-2.2 3.88.03 3.07 2.69 4.1 2.72 4.11l-.07.13zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
+        Download on App Store
+      </a>
+    </div>
+  </div>
+
+
+  <div class="legal-hero">
+    <p class="legal-eyebrow">Legal</p>
+    <h1>Terms of Use</h1>
+    <p>Last updated: January 1, 2026 &nbsp;·&nbsp; Effective immediately</p>
+  </div>
+
+  <div class="legal-body">
+
+    <div class="legal-toc">
+      <div class="legal-toc-title">Table of Contents</div>
+      <ol>
+        <li><a href="#acceptance">Acceptance of Terms</a></li>
+        <li><a href="#eligibility">Eligibility</a></li>
+        <li><a href="#license">License to Use</a></li>
+        <li><a href="#acceptable-use">Acceptable Use</a></li>
+        <li><a href="#medical-disclaimer">Medical Disclaimer</a></li>
+        <li><a href="#patient-data">Patient Data Responsibility</a></li>
+        <li><a href="#hipaa-user">Your HIPAA Obligations</a></li>
+        <li><a href="#ip">Intellectual Property</a></li>
+        <li><a href="#disclaimers">Disclaimers &amp; Limitations</a></li>
+        <li><a href="#termination">Termination</a></li>
+        <li><a href="#governing-law">Governing Law</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <div class="legal-section" id="acceptance">
+      <h2><span class="section-num">1</span> Acceptance of Terms</h2>
+      <p>By downloading, installing, or using the SeraCare application ("App"), you agree to be bound by these Terms of Use ("Terms"). If you do not agree to these Terms, do not use the App.</p>
+      <p>These Terms constitute a legally binding agreement between you and SeraCare. We reserve the right to update these Terms at any time, and continued use of the App constitutes acceptance of any changes.</p>
+    </div>
+
+    <div class="legal-section" id="eligibility">
+      <h2><span class="section-num">2</span> Eligibility</h2>
+      <p>SeraCare is intended exclusively for use by:</p>
+      <ul>
+        <li>Licensed healthcare professionals including registered nurses, physicians, nurse practitioners, and physician assistants</li>
+        <li>Clinical care coordinators and other credentialed healthcare staff</li>
+        <li>Individuals who are at least 18 years of age</li>
+        <li>Individuals operating within a healthcare facility or clinical setting</li>
+      </ul>
+      <p>By using SeraCare, you represent and warrant that you meet all eligibility requirements and that you are authorized by your employer or institution to use care management software in your clinical role.</p>
+    </div>
+
+    <div class="legal-section" id="license">
+      <h2><span class="section-num">3</span> License to Use</h2>
+      <p>Subject to your compliance with these Terms, SeraCare grants you a limited, non-exclusive, non-transferable, revocable license to use the App on iOS devices that you own or control, solely for your personal professional use as a healthcare provider.</p>
+      <p>This license does not include the right to:</p>
+      <ul>
+        <li>Sublicense, sell, resell, or commercially exploit the App</li>
+        <li>Modify, adapt, translate, or create derivative works</li>
+        <li>Reverse engineer or attempt to extract source code</li>
+        <li>Remove any copyright or proprietary notices</li>
+        <li>Use the App for any unlawful purpose</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="acceptable-use">
+      <h2><span class="section-num">4</span> Acceptable Use</h2>
+      <p>You agree to use SeraCare only in ways that are lawful, ethical, and consistent with your professional obligations as a healthcare provider. Specifically, you agree not to:</p>
+      <ul>
+        <li>Enter information about patients without appropriate authorization</li>
+        <li>Share your account credentials with other individuals</li>
+        <li>Use the App in violation of your institution's policies or applicable regulations</li>
+        <li>Attempt to compromise the security or integrity of the App</li>
+        <li>Use the App in any manner that could harm patients or colleagues</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="medical-disclaimer">
+      <h2><span class="section-num">5</span> Medical Disclaimer</h2>
+      <div class="legal-highlight">
+        <p><strong>SeraCare is a workflow organization tool only.</strong> It is not a medical device, clinical decision support system, or electronic health record (EHR). Nothing in the App constitutes medical advice, clinical recommendations, or a substitute for professional clinical judgment.</p>
+      </div>
+      <p>All clinical decisions must be made by qualified healthcare professionals based on their independent assessment of each patient's condition. SeraCare accepts no responsibility for any clinical outcome arising from information entered into or displayed by the App.</p>
+    </div>
+
+    <div class="legal-section" id="patient-data">
+      <h2><span class="section-num">6</span> Patient Data Responsibility</h2>
+      <p>You are solely responsible for:</p>
+      <ul>
+        <li>The accuracy and completeness of patient information you enter into the App</li>
+        <li>Ensuring you have appropriate authorization to record and transfer patient information</li>
+        <li>Protecting your device from unauthorized access</li>
+        <li>Complying with your institution's data governance and security policies</li>
+        <li>Properly disposing of patient data when no longer required</li>
+      </ul>
+      <p>All patient data you enter into SeraCare is stored exclusively on your device. SeraCare does not have access to this data and assumes no liability for its loss, corruption, or unauthorized access due to circumstances beyond our control.</p>
+    </div>
+
+    <div class="legal-section" id="hipaa-user">
+      <h2><span class="section-num">7</span> Your HIPAA Obligations</h2>
+      <p>If you are a HIPAA covered entity or a business associate of a covered entity, you are responsible for ensuring that your use of SeraCare complies with all applicable HIPAA regulations, including the Privacy Rule and Security Rule.</p>
+      <p>SeraCare's on-device architecture supports HIPAA-compliant workflows, but compliance ultimately depends on how you use the App. You must:</p>
+      <ul>
+        <li>Maintain appropriate access controls on your iOS device</li>
+        <li>Use the App's session timeout and lock features appropriately</li>
+        <li>Conduct handoff transfers only with authorized colleagues</li>
+        <li>Report any suspected security incidents to your compliance officer</li>
+      </ul>
+    </div>
+
+    <div class="legal-section" id="ip">
+      <h2><span class="section-num">8</span> Intellectual Property</h2>
+      <p>The SeraCare app, including its design, code, graphics, and content, is owned by SeraCare and protected by copyright, trademark, and other intellectual property laws. The SeraCare name, logo, and app icon are trademarks of SeraCare.</p>
+      <p>Nothing in these Terms grants you any rights in or to SeraCare's intellectual property other than the limited license described in Section 3.</p>
+    </div>
+
+    <div class="legal-section" id="disclaimers">
+      <h2><span class="section-num">9</span> Disclaimers &amp; Limitations of Liability</h2>
+      <p>The App is provided "as is" and "as available" without warranties of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, or non-infringement.</p>
+      <p>To the maximum extent permitted by applicable law, SeraCare shall not be liable for any indirect, incidental, special, consequential, or punitive damages, including loss of data, loss of profits, or harm arising from your use of the App or any patient care decisions made in connection with it.</p>
+      <p>Our total liability to you for any claims arising out of or relating to these Terms or the App shall not exceed the amount you paid for the App in the twelve months preceding the claim.</p>
+    </div>
+
+    <div class="legal-section" id="termination">
+      <h2><span class="section-num">10</span> Termination</h2>
+      <p>You may stop using SeraCare at any time by deleting the App from your device. All locally stored data will be permanently deleted upon app removal.</p>
+      <p>We reserve the right to terminate or suspend your access to the App at any time, without notice, for conduct that we believe violates these Terms or is otherwise harmful to other users, us, or third parties.</p>
+    </div>
+
+    <div class="legal-section" id="governing-law">
+      <h2><span class="section-num">11</span> Governing Law</h2>
+      <p>These Terms shall be governed by and construed in accordance with the laws of the United States, without regard to conflict of law principles. Any disputes arising from these Terms or your use of the App shall be resolved through binding arbitration, except where prohibited by law.</p>
+    </div>
+
+    <div class="legal-section" id="contact">
+      <h2><span class="section-num">12</span> Contact</h2>
+      <p>If you have questions about these Terms of Use, please reach out:</p>
+      <div class="legal-contact">
+        <h3>Questions about these Terms?</h3>
+        <p>We're here to help clarify anything.</p>
+        <a href="mailto:support@seracare.app">✉ support@seracare.app</a>
+      </div>
+    </div>
+
+  </div>
+
+
+  <footer>
+    <p>© 2026 SeraCare. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-use.html">Terms of Use</a>
+    </div>
+  </footer>
+
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const slideMenu = document.getElementById('slide-menu');
+    const overlay   = document.getElementById('menu-overlay');
+
+    function openMenu() {
+      hamburger.classList.add('open');
+      slideMenu.classList.add('open');
+      overlay.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      hamburger.classList.remove('open');
+      slideMenu.classList.remove('open');
+      overlay.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    hamburger.addEventListener('click', () => {
+      slideMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    overlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+    slideMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  </script>
+
+</body>
+</html>
