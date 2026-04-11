@@ -24,7 +24,6 @@
     a { text-decoration: none; color: inherit; }
     img { display: block; max-width: 100%; }
 
-    /* ── Nav ── */
     nav {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       display: flex; align-items: center; justify-content: space-between;
@@ -54,7 +53,6 @@
 
     .nav-download:hover { background: #0066D6; transform: translateY(-1px); }
 
-    /* ── Hero ── */
     .hero {
       padding: 140px 24px 80px;
       text-align: center;
@@ -96,7 +94,6 @@
     }
 
     .hero-cta:hover { background: #3A3A3C; transform: translateY(-2px); }
-
     .hero-cta svg { flex-shrink: 0; }
 
     .hero-sub {
@@ -104,7 +101,6 @@
       font-size: 13px; color: #8E8E93;
     }
 
-    /* ── Features ── */
     .features {
       padding: 80px 24px;
       max-width: 960px; margin: 0 auto;
@@ -155,7 +151,6 @@
       font-size: 15px; color: #48484A; line-height: 1.55;
     }
 
-    /* ── CTA Banner ── */
     .cta-banner {
       margin: 0 24px 80px;
       padding: 56px 40px;
@@ -186,7 +181,6 @@
 
     .cta-btn:hover { opacity: 0.92; transform: translateY(-2px); }
 
-    /* ── Footer ── */
     footer {
       border-top: 1px solid rgba(0,0,0,0.07);
       padding: 28px 32px;
@@ -194,13 +188,9 @@
       flex-wrap: wrap; gap: 12px;
     }
 
-    footer p {
-      font-size: 13px; color: #8E8E93;
-    }
+    footer p { font-size: 13px; color: #8E8E93; }
 
-    .footer-links {
-      display: flex; gap: 20px;
-    }
+    .footer-links { display: flex; gap: 20px; }
 
     .footer-links a {
       font-size: 13px; color: #8E8E93;
@@ -209,24 +199,11 @@
 
     .footer-links a:hover { color: #1C1C1E; }
 
-    /* ── Responsive ── */
     @media (max-width: 720px) {
       nav { padding: 0 20px; }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-      }
-
-      .cta-banner {
-        margin: 0 16px 60px;
-        padding: 40px 24px;
-      }
-
-      footer {
-        flex-direction: column; align-items: center;
-        text-align: center;
-      }
+      .features-grid { grid-template-columns: 1fr; gap: 16px; }
+      .cta-banner { margin: 0 16px 60px; padding: 40px 24px; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
     }
 
     @media (max-width: 480px) {
@@ -237,10 +214,9 @@
 </head>
 <body>
 
-  <!-- Nav -->
   <nav>
     <div class="nav-brand">
-      <img src="SeraCare_Code/SeraCare/Assets.xcassets/AppIcon.appiconset/SeraCareIcon_v3.png" alt="SeraCare icon" />
+      <img src="SeraCareIcon_v3.png" alt="SeraCare icon" />
       SeraCare
     </div>
     <a class="nav-download" href="https://apps.apple.com/us/app/seracare/id6759262204" target="_blank" rel="noopener">
@@ -248,10 +224,9 @@
     </a>
   </nav>
 
-  <!-- Hero -->
   <section class="hero">
     <img class="hero-icon"
-      src="SeraCare_Code/SeraCare/Assets.xcassets/AppIcon.appiconset/SeraCareIcon_v3.png"
+      src="SeraCareIcon_v3.png"
       alt="SeraCare app icon" />
 
     <p class="hero-eyebrow">Available on the App Store</p>
@@ -270,7 +245,6 @@
     <p class="hero-sub">Free · iPhone & iPad · iOS 17+</p>
   </section>
 
-  <!-- Features -->
   <section class="features">
     <p class="features-label">Built for clinical teams</p>
     <h2>Everything your shift needs.</h2>
@@ -296,7 +270,6 @@
     </div>
   </section>
 
-  <!-- CTA Banner -->
   <div class="cta-banner">
     <h2>Ready for your next shift?</h2>
     <p>Download SeraCare and bring clarity to your clinical workflow — free on the App Store.</p>
@@ -308,12 +281,11 @@
     </a>
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>© 2026 SeraCare. All rights reserved.</p>
     <div class="footer-links">
-      <a href="SeraCare_Code/index.html">Privacy Policy</a>
-      <a href="SeraCare_Code/index.html#terms">Terms of Use</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
     </div>
   </footer>
 
